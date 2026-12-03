@@ -4,6 +4,8 @@ export const statuses: SaveStatus[] = ['Не розпочато', 'У проце
 
 export type FilterValue = SaveStatus | 'Усі ігри'
 
+export type SortValue = 'none' | 'gameName' | 'hours' | 'level' | 'progress'
+
 export type GameSave = {
   id: string
   gameName: string
