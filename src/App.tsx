@@ -1,31 +1,66 @@
 import { useState } from 'react'
 import GameStatistics from './components/GameStatistics'
+import SaveDetails from './components/SaveDetails'
+import SaveForm from './components/SaveForm'
 import SaveList from './components/SaveList'
 import SearchBar from './components/SearchBar'
 import StatusFilter from './components/StatusFilter'
-import SaveForm from './components/SaveForm'
 import type { GameSave } from './types'
 
 function App() {
   const [saves, setSaves] = useState<GameSave[]>([])
   const [isFormOpen, setIsFormOpen] = useState(false)
+  const [editingId, setEditingId] = useState<string | null>(null)
+  const [selectedId, setSelectedId] = useState<string | null>(null)
 
-  function addSave(data: Omit<GameSave, 'id'>) {
-    setSaves([...saves, { ...data, id: crypto.randomUUID() }])
+  const editingSave = saves.find((save) => save.id === editingId)
+  const selectedSave = saves.find((save) => save.id === selectedId)
+
+  function closeForm() {
     setIsFormOpen(false)
+    setEditingId(null)
+  }
+
+  function toggleNewForm() {
+    setIsFormOpen(editingId !== null || !isFormOpen)
+    setEditingId(null)
+  }
+
+  function submitSave(data: Omit<GameSave, 'id'>) {
+    if (editingId) {
+      setSaves(saves.map((save) => (save.id === editingId ? { ...data, id: editingId } : save)))
+    } else {
+      setSaves([...saves, { ...data, id: crypto.randomUUID() }])
+    }
+    closeForm()
+  }
+
+  function editSave(id: string) {
+    setEditingId(id)
+    setIsFormOpen(true)
+  }
+
+  function deleteSave(id: string) {
+    setSaves(saves.filter((save) => save.id !== id))
+    if (id === editingId) {
+      closeForm()
+    }
   }
 
   return (
     <main>
       <h1>GameSave</h1>
-      <button type="button" onClick={() => setIsFormOpen(!isFormOpen)}>
+      <button type="button" onClick={toggleNewForm}>
         Додати збереження
       </button>
-      {isFormOpen && <SaveForm onSave={addSave} />}
+      {isFormOpen && (
+        <SaveForm key={editingId ?? 'new'} initialData={editingSave} onSave={submitSave} />
+      )}
       <GameStatistics />
       <SearchBar />
       <StatusFilter />
-      <SaveList saves={saves} />
+      <SaveList saves={saves} onEdit={editSave} onDelete={deleteSave} onContinue={setSelectedId} />
+      {selectedSave && <SaveDetails save={selectedSave} onClose={() => setSelectedId(null)} />}
     </main>
   )
 }

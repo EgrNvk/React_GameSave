@@ -4,6 +4,7 @@ import { statuses } from '../types'
 import type { GameSave, SaveStatus } from '../types'
 
 type SaveFormProps = {
+  initialData?: GameSave
   onSave: (data: Omit<GameSave, 'id'>) => void
 }
 
@@ -17,8 +18,20 @@ const initialValues = {
   description: '',
 }
 
-function SaveForm({ onSave }: SaveFormProps) {
-  const [values, setValues] = useState(initialValues)
+function SaveForm({ initialData, onSave }: SaveFormProps) {
+  const [values, setValues] = useState(
+    initialData
+      ? {
+          gameName: initialData.gameName,
+          characterName: initialData.characterName,
+          level: String(initialData.level),
+          hours: String(initialData.hours),
+          progress: String(initialData.progress),
+          status: initialData.status,
+          description: initialData.description,
+        }
+      : initialValues,
+  )
 
   function handleChange(
     event: ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>,
@@ -43,7 +56,7 @@ function SaveForm({ onSave }: SaveFormProps) {
     <form onSubmit={handleSubmit}>
       <label>
         Назва гри
-        <input name="gameName" value={values.gameName} onChange={handleChange} required />
+        <input name="gameName" value={values.gameName} onChange={handleChange} required autoFocus />
       </label>
       <label>
         Назва персонажа
