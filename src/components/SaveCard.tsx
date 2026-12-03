@@ -18,7 +18,7 @@ function SaveCard({ save, onEdit, onDelete, onContinue }: SaveCardProps) {
       <p>Статус: {save.status}</p>
       <p>Проходження: {save.progress}%</p>
       <div className="progress">
-        <div className="progress-fill" style={{ width: '${save.progress}%' }} />
+        <div className="progress-fill" style={{ width: `${save.progress}%` }} />
       </div>
       <div className="save-card-actions">
         <button type="button" onClick={() => onContinue(save.id)}>
