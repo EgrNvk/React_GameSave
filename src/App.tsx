@@ -5,16 +5,22 @@ import SaveForm from './components/SaveForm'
 import SaveList from './components/SaveList'
 import SearchBar from './components/SearchBar'
 import StatusFilter from './components/StatusFilter'
+import { loadSaves, storeSaves } from './storage'
 import type { GameSave } from './types'
 
 function App() {
-  const [saves, setSaves] = useState<GameSave[]>([])
+  const [saves, setSaves] = useState<GameSave[]>(loadSaves)
   const [isFormOpen, setIsFormOpen] = useState(false)
   const [editingId, setEditingId] = useState<string | null>(null)
   const [selectedId, setSelectedId] = useState<string | null>(null)
 
   const editingSave = saves.find((save) => save.id === editingId)
   const selectedSave = saves.find((save) => save.id === selectedId)
+
+  function updateSaves(nextSaves: GameSave[]) {
+    setSaves(nextSaves)
+    storeSaves(nextSaves)
+  }
 
   function closeForm() {
     setIsFormOpen(false)
@@ -28,9 +34,9 @@ function App() {
 
   function submitSave(data: Omit<GameSave, 'id'>) {
     if (editingId) {
-      setSaves(saves.map((save) => (save.id === editingId ? { ...data, id: editingId } : save)))
+      updateSaves(saves.map((save) => (save.id === editingId ? { ...data, id: editingId } : save)))
     } else {
-      setSaves([...saves, { ...data, id: crypto.randomUUID() }])
+      updateSaves([...saves, { ...data, id: crypto.randomUUID() }])
     }
     closeForm()
   }
@@ -41,7 +47,7 @@ function App() {
   }
 
   function deleteSave(id: string) {
-    setSaves(saves.filter((save) => save.id !== id))
+    updateSaves(saves.filter((save) => save.id !== id))
     if (id === editingId) {
       closeForm()
     }
