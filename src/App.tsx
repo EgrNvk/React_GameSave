@@ -69,7 +69,7 @@ function App() {
       {isFormOpen && (
         <SaveForm key={editingId ?? 'new'} initialData={editingSave} onSave={submitSave} />
       )}
-      <GameStatistics />
+      <GameStatistics saves={saves} />
       <SearchBar value={search} onChange={setSearch} />
       <StatusFilter value={filter} onChange={setFilter} />
       <SaveList
