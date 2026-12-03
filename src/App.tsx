@@ -6,16 +6,18 @@ import SaveList from './components/SaveList'
 import SearchBar from './components/SearchBar'
 import StatusFilter from './components/StatusFilter'
 import { loadSaves, storeSaves } from './storage'
-import type { GameSave } from './types'
+import type { FilterValue, GameSave } from './types'
 
 function App() {
   const [saves, setSaves] = useState<GameSave[]>(loadSaves)
   const [isFormOpen, setIsFormOpen] = useState(false)
   const [editingId, setEditingId] = useState<string | null>(null)
   const [selectedId, setSelectedId] = useState<string | null>(null)
+  const [filter, setFilter] = useState<FilterValue>('Усі ігри')
 
   const editingSave = saves.find((save) => save.id === editingId)
   const selectedSave = saves.find((save) => save.id === selectedId)
+  const visibleSaves = saves.filter((save) => filter === 'Усі ігри' || save.status === filter)
 
   function updateSaves(nextSaves: GameSave[]) {
     setSaves(nextSaves)
@@ -64,8 +66,14 @@ function App() {
       )}
       <GameStatistics />
       <SearchBar />
-      <StatusFilter />
-      <SaveList saves={saves} onEdit={editSave} onDelete={deleteSave} onContinue={setSelectedId} />
+      <StatusFilter value={filter} onChange={setFilter} />
+      <SaveList
+        saves={visibleSaves}
+        emptyMessage={saves.length === 0 ? 'Збережень поки немає' : 'Нічого не знайдено'}
+        onEdit={editSave}
+        onDelete={deleteSave}
+        onContinue={setSelectedId}
+      />
       {selectedSave && <SaveDetails save={selectedSave} onClose={() => setSelectedId(null)} />}
     </main>
   )

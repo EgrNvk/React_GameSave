@@ -1,8 +1,14 @@
 import { statuses } from '../types'
+import type { FilterValue } from '../types'
 
-function StatusFilter() {
+type StatusFilterProps = {
+  value: FilterValue
+  onChange: (value: FilterValue) => void
+}
+
+function StatusFilter({ value, onChange }: StatusFilterProps) {
   return (
-    <select>
+    <select value={value} onChange={(event) => onChange(event.target.value as FilterValue)}>
       <option value="Усі ігри">Усі ігри</option>
       {statuses.map((status) => (
         <option key={status} value={status}>

@@ -3,14 +3,15 @@ import SaveCard from './SaveCard'
 
 type SaveListProps = {
   saves: GameSave[]
+  emptyMessage: string
   onEdit: (id: string) => void
   onDelete: (id: string) => void
   onContinue: (id: string) => void
 }
 
-function SaveList({ saves, onEdit, onDelete, onContinue }: SaveListProps) {
+function SaveList({ saves, emptyMessage, onEdit, onDelete, onContinue }: SaveListProps) {
   if (saves.length === 0) {
-    return <p>Збережень поки немає</p>
+    return <p>{emptyMessage}</p>
   }
 
   return (
