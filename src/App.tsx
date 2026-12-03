@@ -13,11 +13,16 @@ function App() {
   const [isFormOpen, setIsFormOpen] = useState(false)
   const [editingId, setEditingId] = useState<string | null>(null)
   const [selectedId, setSelectedId] = useState<string | null>(null)
+  const [search, setSearch] = useState('')
   const [filter, setFilter] = useState<FilterValue>('Усі ігри')
 
   const editingSave = saves.find((save) => save.id === editingId)
   const selectedSave = saves.find((save) => save.id === selectedId)
-  const visibleSaves = saves.filter((save) => filter === 'Усі ігри' || save.status === filter)
+  const visibleSaves = saves.filter(
+    (save) =>
+      save.gameName.toLowerCase().includes(search.trim().toLowerCase()) &&
+      (filter === 'Усі ігри' || save.status === filter),
+  )
 
   function updateSaves(nextSaves: GameSave[]) {
     setSaves(nextSaves)
@@ -65,7 +70,7 @@ function App() {
         <SaveForm key={editingId ?? 'new'} initialData={editingSave} onSave={submitSave} />
       )}
       <GameStatistics />
-      <SearchBar />
+      <SearchBar value={search} onChange={setSearch} />
       <StatusFilter value={filter} onChange={setFilter} />
       <SaveList
         saves={visibleSaves}
