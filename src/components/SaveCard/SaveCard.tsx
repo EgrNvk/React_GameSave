@@ -1,4 +1,4 @@
-import type { GameSave } from '../types'
+import type { GameSave } from '../../types/types'
 import './SaveCard.css'
 
 type SaveCardProps = {

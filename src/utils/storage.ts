@@ -1,5 +1,5 @@
-import { statuses } from './types'
-import type { GameSave } from './types'
+import { statuses } from '../constants/statuses'
+import type { GameSave } from '../types/types'
 
 const STORAGE_KEY = 'gamesave_data'
 

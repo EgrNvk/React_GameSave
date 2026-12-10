@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import type { ChangeEvent, SubmitEvent } from 'react'
-import { statuses } from '../types'
-import type { GameSave, SaveStatus } from '../types'
+import { statuses } from "../../constants/statuses"
+import type { GameSave, SaveStatus } from '../../types/types'
 
 type SaveFormProps = {
   initialData?: GameSave

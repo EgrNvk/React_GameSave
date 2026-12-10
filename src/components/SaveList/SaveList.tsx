@@ -1,5 +1,5 @@
-import type { GameSave } from '../types'
-import SaveCard from './SaveCard'
+import type { GameSave } from '../../types/types'
+import SaveCard from '../SaveCard/SaveCard'
 
 type SaveListProps = {
   saves: GameSave[]

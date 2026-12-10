@@ -1,4 +1,4 @@
-import type { SortValue } from '../types'
+import type { SortValue } from '../../types/types'
 import './SortSelect.css'
 
 type SortSelectProps = {

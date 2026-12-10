@@ -1,13 +1,13 @@
 import { useState } from 'react'
-import GameStatistics from './components/GameStatistics'
-import SaveDetails from './components/SaveDetails'
-import SaveForm from './components/SaveForm'
-import SaveList from './components/SaveList'
-import SearchBar from './components/SearchBar'
-import SortSelect from './components/SortSelect'
-import StatusFilter from './components/StatusFilter'
-import { loadSaves, storeSaves } from './storage'
-import type { FilterValue, GameSave, SortValue } from './types'
+import GameStatistics from './components/GameStatistics/GameStatistics'
+import SaveDetails from './components/SaveDetails/SaveDetails'
+import SaveForm from './components/SaveForm/SaveForm'
+import SaveList from './components/SaveList/SaveList'
+import SearchBar from './components/SearchBar/SearchBar'
+import SortSelect from './components/SortSelect/SortSelect'
+import StatusFilter from './components/StatusFilter/StatusFilter'
+import { loadSaves, storeSaves } from './utils/storage'
+import type { FilterValue, GameSave, SortValue } from './types/types'
 
 function App() {
   const [saves, setSaves] = useState<GameSave[]>(loadSaves)

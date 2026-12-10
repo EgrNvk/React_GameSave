@@ -1,5 +1,5 @@
-import { statuses } from '../types'
-import type { FilterValue } from '../types'
+import { statuses } from "../../constants/statuses"
+import type { FilterValue } from '../../types/types'
 
 type StatusFilterProps = {
   value: FilterValue
